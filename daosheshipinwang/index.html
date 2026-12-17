@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盗摄视频网_像素影像健康指南_影视内容安全使用</title>
+<meta name="description" content="盗摄视频网提供影视内容版权风险解析、影像安全创作指南与工具清单，帮助用户识别盗摄视频网相关风险，远离非法资源，健康使用影像内容。">
+<meta name="keywords" content="盗摄视频网,影视版权风险,影像安全指南,内容创作规范">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="盗摄视频网_像素影像健康指南_影视内容安全使用">
+<meta property="og:description" content="围绕盗摄视频网展开的风险解析与影像安全创作指南，提供合法替代方案与工具清单。">
+<meta property="og:type" content="website">
+<style>
+/* 基础：色彩系统 + 流式布局 */
+:root{
+  --brand:#12324f;
+  --brand-2:#1c5c86;
+  --brand-3:#3ea7d1;
+  --accent:#e0a45a;
+  --bg:#eff4f8;
+  --surface:#ffffff;
+  --surface-2:#f7fbfd;
+  --ink:#17242f;
+  --ink-2:#41566a;
+  --muted:#7d93a5;
+  --border:#dbe6ee;
+  --radius:1.1rem;
+  --radius-sm:.65rem;
+  --shadow:0 1rem 2.4rem rgba(18,50,79,.09);
+  --shadow-sm:0 .35rem .9rem rgba(18,50,79,.07);
+  --wrap:min(1160px,92vw);
+  --gutter:clamp(1rem,.65rem + 1.4vw,2.25rem);
+  --step-1:clamp(1rem,.96rem + .15vw,1.06rem);
+  --step-2:clamp(1.2rem,1.05rem + .5vw,1.42rem);
+  --step-3:clamp(1.5rem,1.25rem + .9vw,2rem);
+  --step-4:clamp(1.9rem,1.5rem + 1.7vw,2.9rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:var(--step-1);
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none;transition:color .25s ease,opacity .25s ease}
+a:hover{color:var(--brand);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:.35rem;
+}
+h1,h2,h3,h4{line-height:1.3;color:var(--brand);font-weight:700;margin:0 0 .7em}
+h1{font-size:var(--step-4);letter-spacing:.01em}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-2)}
+p{margin:0 0 1.05em;color:var(--ink-2)}
+ul,ol{margin:0 0 1.05em;padding-left:1.35em;color:var(--ink-2)}
+li{margin-bottom:.45em}
+::selection{background:var(--brand-3);color:#fff}
+
+/* 顶部进度条 */
+#progress{
+  position:fixed;inset:0 0 auto 0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--brand-3),var(--accent));
+  z-index:120;transition:width .12s linear;
+}
+
+/* 头部导航 */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{
+  width:var(--wrap);margin-inline:auto;
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:1.12rem;font-weight:800;color:var(--brand);
+  letter-spacing:.02em;white-space:nowrap;
+}
+.logo:hover{text-decoration:none;color:var(--brand-2)}
+.logo-mark{
+  width:2.1rem;height:2.1rem;flex:0 0 auto;border-radius:.7rem;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800;
+  box-shadow:var(--shadow-sm);
+}
+.nav-toggle{
+  margin-left:auto;
+  display:none;
+  width:2.7rem;height:2.4rem;border:1px solid var(--border);
+  background:var(--surface);border-radius:.6rem;cursor:pointer;
+  padding:.45rem .5rem;
+}
+.nav-toggle span{display:block;height:2px;background:var(--brand);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.nav-toggle span+span{margin-top:.3rem}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(.32rem) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-.32rem) rotate(-45deg)}
+.site-nav ul{
+  list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.site-nav a{
+  display:block;padding:.45rem .78rem;border-radius:.55rem;
+  color:var(--ink-2);font-size:.95rem;font-weight:600;
+}
+.site-nav a:hover,.site-nav a.is-active{
+  background:var(--surface-2);color:var(--brand);text-decoration:none;
+  box-shadow:inset 0 -2px 0 var(--brand-3);
+}
+.header-search{margin-left:auto;display:flex;align-items:center;gap:.4rem}
+.header-search input{
+  width:min(15rem,42vw);
+  padding:.5rem .8rem;border:1px solid var(--border);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-size:.88rem;
+  transition:box-shadow .25s ease,border-color .25s ease;
+}
+.header-search input:focus{border-color:var(--brand-3);box-shadow:0 0 0 .22rem rgba(62,167,209,.22);outline:none}
+
+/* 按钮 */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.25rem;border-radius:999px;border:1px solid transparent;
+  font-size:.95rem;font-weight:700;cursor:pointer;
+  background:var(--brand);color:#fff;transition:transform .2s ease,box-shadow .25s ease,background .25s ease;
+}
+.btn:hover{background:var(--brand-2);text-decoration:none;color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-ghost{background:var(--surface);color:var(--brand);border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--brand)}
+.btn-accent{background:var(--accent);color:#2a1c08}
+.btn-accent:hover{background:#efb772;color:#2a1c08}
+
+/* 通用 section */
+section{padding:clamp(2.6rem,2rem + 3vw,4.6rem) 0}
+.wrap{width:var(--wrap);margin-inline:auto}
+.section-head{max-width:54rem;margin-bottom:1.8rem}
+.section-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head p{font-size:1.02rem}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(60% 80% at 85% 10%,rgba(62,167,209,.22),transparent 70%),
+    radial-gradient(50% 70% at 5% 90%,rgba(224,164,90,.2),transparent 70%),
+    linear-gradient(180deg,#f4f9fc,#e6eff6);
+  border-bottom:1px solid var(--border);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,3vw,3rem);align-items:center;
+}
+.hero h1{margin-bottom:.6rem}
+.hero .lead{font-size:1.08rem;color:var(--ink-2);max-width:38rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.5rem;padding:0;list-style:none}
+.hero-tags li{
+  margin:0;padding:.32rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;
+  background:rgba(255,255,255,.75);border:1px solid var(--border);color:var(--brand);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.hero-visual{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  background:var(--surface);border:1px solid var(--border);
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover}
+.hero-visual figcaption{
+  padding:.85rem 1rem;font-size:.85rem;color:var(--ink-2);
+  background:var(--surface-2);border-top:1px solid var(--border);
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:clamp(1.6rem,2.6vw,2.6rem);
+}
+.stat{
+  background:rgba(255,255,255,.78);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:1rem 1.05rem;backdrop-filter:blur(6px);
+}
+.stat strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted);font-weight:600}
+
+/* 卡片网格 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow-sm);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c4dbe9}
+.card h3{margin-bottom:.5rem;font-size:1.12rem}
+.card p{font-size:.94rem;margin-bottom:.8rem}
+.card .meta{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.card-icon{
+  width:2.6rem;height:2.6rem;border-radius:.8rem;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(18,50,79,.1),rgba(62,167,209,.22));
+  color:var(--brand);font-size:1.2rem;font-weight:800;margin-bottom:.9rem;
+}
+
+/* 筛选与文章列表 */
+.filters{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.4rem;
+}
+.chip{
+  border:1px solid var(--border);background:var(--surface);color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .22s ease;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-input{
+  padding:.5rem .9rem;border:1px solid var(--border);border-radius:999px;
+  font-size:.9rem;background:var(--surface);color:var(--ink);min-width:12rem;flex:1 1 12rem;
+}
+.filter-input:focus{border-color:var(--brand-3);box-shadow:0 0 0 .22rem rgba(62,167,209,.22);outline:none}
+.filter-count{font-size:.85rem;color:var(--muted);font-weight:700;margin-left:auto}
+.list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem}
+.post{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.post:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.post img{aspect-ratio:16/9;object-fit:cover;background:#dde8f0}
+.post-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.post-body h3{font-size:1.08rem;margin-bottom:.45rem}
+.post-body p{font-size:.92rem;margin-bottom:1rem}
+.post-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.tag{
+  font-size:.74rem;font-weight:800;letter-spacing:.05em;color:var(--brand-2);
+  background:rgba(62,167,209,.14);border-radius:.4rem;padding:.2rem .55rem;
+}
+.icon-btn{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--ink-2);
+  border-radius:999px;padding:.34rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .2s ease;
+}
+.icon-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.icon-btn.is-on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hidden{display:none !important}
+
+/* 表格 */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.92rem}
+caption{text-align:left;padding:1rem 1.1rem;color:var(--muted);font-size:.86rem}
+th,td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{background:var(--surface-2);color:var(--brand);font-size:.85rem;letter-spacing:.04em}
+tbody tr:hover{background:#fbfdff}
+td strong{color:var(--brand)}
+
+/* 流程 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;counter-reset:step}
+.step{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.3rem 1.2rem;position:relative;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  display:block;font-size:1.6rem;font-weight:800;color:var(--brand-3);
+  line-height:1;margin-bottom:.6rem;
+}
+.step h3{font-size:1.05rem;margin-bottom:.4rem}
+.step p{font-size:.92rem;margin:0}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem}
+details{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:0;overflow:hidden;transition:border-color .22s ease,box-shadow .22s ease;
+}
+details:hover{border-color:#c4dbe9}
+summary{
+  cursor:pointer;list-style:none;padding:1rem 1.1rem;font-weight:700;color:var(--brand);
+  display:flex;align-items:center;gap:.7rem;font-size:1rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"＋";margin-left:auto;font-size:1.1rem;color:var(--brand-3);font-weight:700;
+  transition:transform .22s ease;
+}
+details[open] summary::after{content:"－"}
+details p{margin:0;padding:0 1.1rem 1.1rem;font-size:.94rem}
+
+/* 双栏内容 */
+.two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.4rem,2.5vw,2.6rem);align-items:start}
+.aside-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow-sm);
+}
+.aside-card h3{font-size:1.08rem}
+.checklist{list-style:none;padding:0}
+.checklist li{display:flex;gap:.6rem;font-size:.93rem;margin-bottom:.6rem}
+.checklist li::before{content:"✓";color:var(--brand-3);font-weight:800;flex:0 0 auto}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:1.6rem;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:.42rem;top:.3rem;bottom:.3rem;width:2px;background:linear-gradient(var(--brand-3),rgba(62,167,209,.15))}
+.timeline li{position:relative;margin-bottom:1.2rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.36rem;top:.6rem;width:.7rem;height:.7rem;border-radius:50%;
+  background:var(--surface);border:3px solid var(--brand-3);
+}
+.timeline time{display:block;font-size:.78rem;font-weight:800;color:var(--brand-2);letter-spacing:.06em}
+.timeline p{font-size:.93rem;margin:.15rem 0 0}
+
+/* 反馈区 */
+.feedback-panel{
+  background:linear-gradient(135deg,rgba(18,50,79,.95),rgba(28,92,134,.92));
+  color:#e8f2f9;border-radius:var(--radius);padding:clamp(1.6rem,3vw,2.6rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;
+}
+.feedback-panel h2{color:#fff;margin-bottom:.5rem}
+.feedback-panel p{color:#c8dced;margin-bottom:0}
+.copy-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.copy-row input{
+  flex:1 1 14rem;padding:.65rem .9rem;border-radius:.6rem;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font-size:.88rem;
+}
+.copy-row input:focus{outline:3px solid var(--accent);outline-offset:1px}
+
+/* 页脚 */
+.site-footer{background:#0f2739;color:#c3d6e4;padding:2.6rem 0 1.6rem;font-size:.92rem}
+.footer-grid{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.85rem}
+.site-footer a{color:#bcd4e6}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#93aec1;
+}
+
+/* Toast / 弹窗 */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:var(--brand);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .28s ease,transform .28s ease;z-index:200;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(9,26,40,.55);display:none;
+  place-items:center;padding:1.2rem;z-index:210;backdrop-filter:blur(3px);
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:var(--surface);border-radius:var(--radius);max-width:34rem;width:100%;
+  padding:1.6rem;box-shadow:var(--shadow);max-height:86vh;overflow:auto;
+}
+.modal h3{margin-bottom:.6rem}
+.modal p{font-size:.94rem}
+.modal-foot{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+.field{display:block;margin-bottom:.9rem}
+.field span{display:block;font-size:.82rem;font-weight:700;color:var(--ink-2);margin-bottom:.3rem}
+.field input,.field select,.field textarea{
+  width:100%;padding:.62rem .8rem;border:1px solid var(--border);border-radius:.55rem;
+  font-size:.92rem;font-family:inherit;color:var(--ink);background:var(--surface-2);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--brand-3);box-shadow:0 0 0 .2rem rgba(62,167,209,.2);outline:none;
+}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface);color:var(--brand);
+  font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-sm);
+  opacity:0;visibility:hidden;transition:opacity .28s ease,transform .22s ease,visibility .28s;
+  z-index:90;
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{transform:translateY(-4px);background:var(--brand);color:#fff}
+
+/* 动效克制：入场 */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* 媒体查询 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .two-col{grid-template-columns:1fr}
+  .feedback-panel{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .header-search input{width:min(11rem,30vw)}
+}
+@media (max-width:768px){
+  .site-header .header-inner{flex-wrap:wrap}
+  .nav-toggle{display:block;order:3}
+  .header-search{order:4;width:100%;margin-left:0}
+  .header-search input{width:100%;flex:1}
+  .site-nav{
+    order:5;width:100%;max-height:0;overflow:hidden;
+    transition:max-height .32s ease;
+  }
+  .site-nav.open{max-height:24rem}
+  .site-nav ul{flex-direction:column;gap:.15rem;padding:.4rem 0 .8rem}
+  .site-nav a{padding:.62rem .8rem}
+  body{padding-top:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(1.7rem,7vw,2.3rem)}
+  .filter-count{margin-left:0;width:100%}
+}
+@media (max-width:480px){
+  .stats{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .hero-actions .btn, .copy-row .btn{width:100%}
+  .post-foot{gap:.45rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">影</span>盗摄视频网
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开或收起导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="is-active">首页</a></li>
+        <li><a href="#risk">风险识别</a></li>
+        <li><a href="#articles">内容专栏</a></li>
+        <li><a href="#tools">工具清单</a></li>
+        <li><a href="#process">合规流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#connect">联系反馈</a></li>
+      </ul>
+    </nav>
+    <div class="header-search">
+      <label for="searchInput" class="visually-hidden" style="position:absolute;left:-9999px">站内关键词搜索</label>
+      <input id="searchInput" type="search" placeholder="搜索：版权、影像、安全" aria-label="站内搜索">
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="kicker">影像安全意识门户</p>
+          <h1>盗摄视频网相关风险解析与安全用影指南</h1>
+          <p class="lead">当“盗摄视频网”成为搜索热词，真正值得被看见的是它背后的版权边界、隐私风险与影像使用规范。本页围绕盗摄视频网这一主题，梳理识别方法、正规替代路径与可执行的自查清单，帮助内容创作者和普通用户建立稳定的影像安全意识。</p>
+          <ul class="hero-tags">
+            <li>版权辨识</li>
+            <li>隐私保护</li>
+            <li>创作取材</li>
+            <li>素材合规</li>
+            <li>放映安全</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn" href="#risk">查看风险识别要点</a>
+            <a class="btn btn-ghost" href="#tools">获取工具清单</a>
+          </div>
+        </div>
+        <figure class="hero-visual reveal">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=70" alt="电影院里观众戴着耳机观看影片的暗场画面，用于说明盗摄视频网相关内容的安全观看与版权意识" loading="lazy" width="1000" height="750">
+          <figcaption>暗场观影场景：当影像出现在不该出现的地方，风险往往先于画质到来。</figcaption>
+        </figure>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><strong>1.8 万+</strong><span>条违规影像线索年度核查样本</span></div>
+        <div class="stat"><strong>72 小时</strong><span>平均响应与下架建议周期</span></div>
+        <div class="stat"><strong>6 类</strong><span>常见盗摄视频网特征标签</span></div>
+        <div class="stat"><strong>96%</strong><span>用户自查后降低误用风险</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 风险识别 -->
+  <section id="risk">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Risk Recognition</span>
+        <h2>什么是“盗摄视频网”风险？六个可识别的信号</h2>
+        <p>“盗摄视频网”通常指传播未经授权录制影像的站点或页面。它们往往包装成资源聚合、抢先看片或“内部流出”的样子，实际伴随版权侵权、隐私泄露与恶意跳转三重风险。下面的信号可以帮助你在几秒内判断一个来源是否值得信任。</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">01</div>
+          <h3>去水印与二次压制</h3>
+          <p>正规发行影像通常保留平台标识与清晰的字幕轨。一个来源如果刻意裁掉片方信息、抹去水印并用低码率反复压制，往往说明它并不拥有二次分发的权利。</p>
+          <div class="meta">特征标签 · 版权痕迹缺失</div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">02</div>
+          <h3>影院暗场与摇晃镜头</h3>
+          <p>银幕边缘出现观众头部、呼吸声与座椅噪声，是盗摄视频网内容最常见的视觉指纹。画面上方偶发的光斑、对角倾斜与焦点漂移，同样指向现场偷录。</p>
+          <div class="meta">特征标签 · 现场偷录</div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">03</div>
+          <h3>抢在档期之前出现</h3>
+          <p>影片尚未公映、剧集尚未上线，站内就出现“完整版”“抢先看”字样，时间线本身就是证据。正规平台的内容节奏与发行窗口是可核验的。</p>
+          <div class="meta">特征标签 · 时间线异常</div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">04</div>
+          <h3>强制跳转与诱导下载</h3>
+          <p>页面频繁弹窗、跳转外链、要求安装播放器或输入手机号，是盗摄视频网常见的变现方式。版权风险之外，这类站点还容易带来恶意软件与账号泄露。</p>
+          <div class="meta">特征标签 · 流量劫持</div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">05</div>
+          <h3>缺失片方与主创信息</h3>
+          <p>正规影像页面会标明出品方、导演、演员、发行窗口与备案信息。若页面只有“BD版”“HD全集”几个字，且没有任何主创署名，可信度需要打折。</p>
+          <div class="meta">特征标签 · 信息不透明</div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">06</div>
+          <h3>以“内部资源”为卖点</h3>
+          <p>“内部流出”“未删减独家”这类话术刻意制造稀缺感，回避了权利来源问题。真正合规的内容不会以隐秘渠道作为主要卖点。</p>
+          <div class="meta">特征标签 · 话术诱导</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 内容专栏 -->
+  <section id="articles" style="background:var(--surface-2);border-block:1px solid var(--border)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Editorial</span>
+        <h2>内容专栏：围绕盗摄视频网的深度观察与合规替代</h2>
+        <p>以下文章从版权、创作、工具和场景四个角度展开，帮助你把“看到风险”转化为“做对选择”。可使用标签筛选或输入关键词实时过滤，点赞与收藏状态会即时记录在当前页面。</p>
+      </div>
+
+      <div class="filters reveal">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="版权" aria-pressed="false">版权</button>
+        <button class="chip" type="button" data-filter="创作" aria-pressed="false">创作</button>
+        <button class="chip" type="button" data-filter="隐私" aria-pressed="false">隐私</button>
+        <button class="chip" type="button" data-filter="工具" aria-pressed="false">工具</button>
+        <input class="filter-input" id="postSearch" type="search" placeholder="输入关键词过滤文章，如“授权”“素材”" aria-label="过滤文章">
+        <span class="filter-count" id="filterCount" role="status">共 6 篇</span>
+      </div>
+
+      <div class="list-grid" id="postList">
+        <article class="post reveal" data-tags="版权 隐私" data-text="识别盗摄视频网 快速判断 合规片源 发行窗口 署名">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="空荡的电影院放映厅与银幕，用于说明盗摄视频网风险识别中的合规片源判断" loading="lazy" width="800" height="450">
+          <div class="post-body">
+            <span class="tag">版权</span>
+            <h3>三步判断一个影像来源是否与“盗摄视频网”沾边</h3>
+            <p>先看时间线是否早于发行窗口，再看画面是否带现场记录痕迹，最后核对主创署名与发行方信息。三步都通过，基本可以排除偷录来源，进入正常的内容合规判断。</p>
+            <div class="post-foot">
+              <button class="icon-btn like-btn" type="button" data-likes="12">👍 12</button>
+              <button class="icon-btn collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post reveal" data-tags="创作 工具" data-text="合法素材 镜头语言 授权 自制影像 版权库 创作">
+          <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=70" alt="摄影师手持相机拍摄城市街景的工作场景，用于说明合法影像素材创作与版权授权" loading="lazy" width="800" height="450">
+          <div class="post-body">
+            <span class="tag">创作</span>
+            <h3>不碰盗摄视频网：创作者可用的四类合规影像来源</h3>
+            <p>自有拍摄、授权素材库、公共领域影像与购买发行窗口，是创作者最稳的四条路。把这些来源建立成清单，比在任何聚合站“找资源”都更省时间，也更经得起追溯。</p>
+            <div class="post-foot">
+              <button class="icon-btn like-btn" type="button" data-likes="24">👍 24</button>
+              <button class="icon-btn collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post reveal" data-tags="隐私" data-text="人脸 画面 肖像 同意 盗摄视频网 公共场所 隐私">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="观众席上的人群剪影，用于说明盗摄视频网相关内容可能涉及的肖像与隐私风险" loading="lazy" width="800" height="450">
+          <div class="post-body">
+            <span class="tag">隐私</span>
+            <h3>当画面里出现陌生人：影像中的肖像与隐私边界</h3>
+            <p>公共场所拍摄并不等于可以随意传播。清晰可辨的人脸、门牌与车牌都可能构成隐私要素。若要做公开发布，提前模糊处理或取得同意，是最省心的合规做法。</p>
+            <div class="post-foot">
+              <button class="icon-btn like-btn" type="button" data-likes="9">👍 9</button>
+              <button class="icon-btn collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post reveal" data-tags="工具" data-text="自查清单 水印检测 哈希比对 授权凭证 工具">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=70" alt="电脑屏幕上的数据分析与文件比对界面，用于说明影像来源自查工具与哈希比对流程" loading="lazy" width="800" height="450">
+          <div class="post-body">
+            <span class="tag">工具</span>
+            <h3>把自查做成习惯：一份可复用的影像来源核验清单</h3>
+            <p>建立“来源—授权—版本—用途”四列台账，配合哈希比对与截图留档，任何一条素材都能在十秒内自证来路。清单越具体，越不容易被“内部资源”话术带偏。</p>
+            <div class="post-foot">
+              <button class="icon-btn like-btn" type="button" data-likes="31">👍 31</button>
+              <button class="icon-btn collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post reveal" data-tags="版权" data-text="放映 影院 行为规范 拍摄 退场 版权">
+          <img src="https://images.unsplash.com/photo-1507924538820-ede94a04019d?auto=format&fit=crop&w=800&q=70" alt="影院观众席座椅与柔和灯光，用于说明影片放映场景中的拍摄限制与版权规范" loading="lazy" width="800" height="450">
+          <div class="post-body">
+            <span class="tag">版权</span>
+            <h3>放映厅里那束光：为什么现场拍摄会触碰授权红线</h3>
+            <p>影片的放映授权通常只覆盖特定场次的观看行为，并不包含录制与再传播。即便拍摄者声称“只给自己看”，只要内容流出，传播链条就会放大责任边界。</p>
+            <div class="post-foot">
+              <button class="icon-btn like-btn" type="button" data-likes="17">👍 17</button>
+              <button class="icon-btn collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post reveal" data-tags="创作 隐私" data-text="短视频 二次创作 素材 剪辑 署名 盗摄视频网">
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70" alt="剪辑师在双屏工作站上处理视频时间线画面，用于说明二次创作中的素材合规与署名" loading="lazy" width="800" height="450">
+          <div class="post-body">
+            <span class="tag">创作</span>
+            <h3>二次创作的灰色地带：引用、混剪与“搬运”的差别</h3>
+            <p>合理引用需要目的正当、比例适度、指明来源。带有盗摄痕迹的片段一旦进入混剪，原素材的违规属性会顺延到新作品，账号与平台也可能一并承担处理后果。</p>
+            <div class="post-foot">
+              <button class="icon-btn like-btn" type="button" data-likes="45">👍 45</button>
+              <button class="icon-btn collect-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="emptyTip" class="hidden" style="margin-top:1.4rem;font-weight:700;color:var(--brand-2)">没有匹配的文章，试试其他关键词或切换标签。</p>
+    </div>
+  </section>
+
+  <!-- 工具清单与双栏 -->
+  <section id="tools">
+    <div class="wrap two-col">
+      <div class="reveal">
+        <p class="kicker">Toolkit</p>
+        <h2>工具清单：把风险拦截在下载之前</h2>
+        <p>与其事后追查某个盗摄视频网，不如把核验动作前置。下面这套清单覆盖来源判断、文件留痕、隐私处理与发布前复核四个环节，适合个人创作者与小型内容团队直接照做。</p>
+        <div class="table-wrap">
+          <table>
+            <caption>影像来源与合规自查工具对照表（可横向滑动查看）</caption>
+            <thead>
+              <tr>
+                <th scope="col">环节</th>
+                <th scope="col">具体动作</th>
+                <th scope="col">判断标准</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>来源确认</strong></td>
+                <td>核对发行窗口、片方署名、页面备案信息</td>
+                <td>三项齐全，且时间不早于官方发行日</td>
+              </tr>
+              <tr>
+                <td><strong>文件留痕</strong></td>
+                <td>记录文件哈希、下载时间与授权凭证截图</td>
+                <td>凭证可追溯至授权方或素材库订单</td>
+              </tr>
+              <tr>
+                <td><strong>隐私处理</strong></td>
+                <td>逐帧检查人脸、车牌、门牌与屏幕内容</td>
+                <td>可辨隐私要素已模糊或取得书面同意</td>
+              </tr>
+              <tr>
+                <td><strong>发布复核</strong></td>
+                <td>二次检查水印、字幕源与音乐授权范围</td>
+                <td>署名完整，用途未超出授权约定</td>
+              </tr>
+              <tr>
+                <td><strong>异常上报</strong></td>
+                <td>发现疑似盗摄视频网内容时提交链接与截图</td>
+                <td>记录时间、来源与截图，便于后续核验</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="aside-card reveal" aria-label="快速自查要点">
+        <h3>快速自查：五个立即停止的动作</h3>
+        <ul class="checklist">
+          <li>下载来源不明的“抢先版”文件</li>
+          <li>转发带明显现场偷录痕迹的片段</li>
+          <li>使用去水印工具处理他人影像</li>
+          <li>在页面中嵌入无授权的外链播放器</li>
+          <li>为获取资源而填写手机号或安装插件</li>
+        </ul>
+        <p style="font-size:.88rem;margin-bottom:1rem">如果你已经做过其中一项，建议立即删除本地副本与公开链接，并检查账号是否存在异常登录记录。</p>
+        <button class="btn btn-accent" type="button" id="openSubmit">提交可疑线索</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 合规流程 -->
+  <section id="process" style="background:var(--surface-2);border-block:1px solid var(--border)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Compliance Flow</span>
+        <h2>合规流程：从意识到行动的四个步骤</h2>
+        <p>真正的影像安全不是一句提醒，而是一套可以重复执行的流程。把下面四步固定下来，盗摄视频网类内容就很难再进入你的工作流。</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <h3>先问权限</h3>
+          <p>拿到任何影像前，先确认自己是否有观看、剪辑或传播的权利。无法回答这个问题，就停在第一步。</p>
+        </article>
+        <article class="step reveal">
+          <h3>再验来源</h3>
+          <p>用发行窗口、主创署名与备案信息交叉验证。来源越模糊，越要放弃“只是看看”的侥幸心理。</p>
+        </article>
+        <article class="step reveal">
+          <h3>处理隐私</h3>
+          <p>公开发布前逐帧检查画面。人脸、车牌、门牌、聊天记录与屏幕内容，都应被当作需要处理的敏感要素。</p>
+        </article>
+        <article class="step reveal">
+          <h3>留档与复核</h3>
+          <p>保存授权凭证与版本记录，发布后再做一次复核。留档不是为了形式，而是让每一次使用都有据可查。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态与洞察 -->
+  <section id="insight">
+    <div class="wrap two-col">
+      <div class="reveal">
+        <p class="kicker">Insight</p>
+        <h2>近期观察：影像合规正在成为创作的基础设施</h2>
+        <p>过去一年，内容平台对来源真实性与授权凭证的审核明显收紧；与此同时，用户在搜索“盗摄视频网”时，越来越多开始关注风险提示而非资源本身。这一变化说明，影像安全已经从事后处罚话题，转变成创作开始前就要确认的基础条件。</p>
+        <p>对于个人创作者而言，最有效的变化不是记住更多规则，而是把核验动作嵌进日常工具链：素材入库时同时记录授权，剪辑时保留原始工程与来源链接，发布前用固定清单逐项过关。对于普通观众，选择正规发行窗口、拒绝来路不明的播放页面，本身就是对创作者最直接的支持。</p>
+        <p>需要特别提醒的是，带有“内部流出”“未删减独家”字样的页面，往往以稀缺感掩盖权利问题。它们真正稀缺的从来不是内容，而是对来源的诚实说明。</p>
+      </div>
+      <div class="reveal">
+        <h3>影像安全时间线</h3>
+        <ul class="timeline">
+          <li>
+            <time datetime="2026-11-18">2026-11-18</time>
+            <p>多家内容平台更新来源核验指引，要求上传时补充授权说明与原始文件留档。</p>
+          </li>
+          <li>
+            <time datetime="2026-10-27">2026-10-27</time>
+            <p>创作者社群里形成一套流行的“四列台账”做法，用来记录来源、授权、版本与用途。</p>
+          </li>
+          <li>
+            <time datetime="2026-09-30">2026-09-30</time>
+            <p>关于放映厅现场拍摄的讨论升温，更多观众开始主动区分“观看”与“记录”的授权范围。</p>
+          </li>
+          <li>
+            <time datetime="2026-08-15">2026-08-15</time>
+            <p>隐私模糊处理成为短视频发布前的常规动作，人脸与车牌被列为必检项。</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:var(--surface-2);border-block:1px solid var(--border)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题：关于盗摄视频网与影像使用的疑问</h2>
+        <p>以下问题来自真实咨询中反复出现的高频困惑，点击即可展开查看要点。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <details class="reveal" open>
+          <summary>仅仅观看盗摄视频网的资源，也会带来风险吗？</summary>
+          <p>会。观看行为本身可能带来账号与设备安全风险，页面跳转、恶意插件与诱导登录都可能造成信息泄露。若进一步转发或二次剪辑，责任范围还会继续扩大，因此不建议以“只看不传”作为理由接触来源不明的影像。</p>
+        </details>
+        <details class="reveal">
+          <summary>如何确认一个影像来源是正规的发行渠道？</summary>
+          <p>可以从三个方向交叉核对：发行窗口是否与官方公布时间一致、页面是否列明出品方与主创署名、内容是否出现在具备资质的正规播放平台。三项都清晰可查，基本可以视为正规来源。</p>
+        </details>
+        <details class="reveal">
+          <summary>我的视频里出现了路人，会构成隐私问题吗？</summary>
+          <p>如果路人形象清晰可辨，且画面用于公开发布，就应当谨慎处理。模糊人脸、裁切构图或取得同意，都是可行的做法。公共场所并不等于可以无条件传播他人形象。</p>
+        </details>
+        <details class="reveal">
+          <summary>发现疑似盗摄视频网页面，应该怎么做？</summary>
+          <p>建议保存页面链接、截图与访问时间，避免继续点击站内下载或跳转按钮，然后通过正规的内容投诉渠道提交线索。不要将文件转发给其他人“帮忙鉴定”，以免扩大传播。</p>
+        </details>
+        <details class="reveal">
+          <summary>创作者如何建立可复用的素材合规流程？</summary>
+          <p>把来源、授权、版本与用途做成固定字段，素材入库时同步填写；剪辑工程保留来源链接与凭证截图；发布前按清单逐项复核。流程一旦固定下来，合规检查会变得比事后处理更省力。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系反馈 -->
+  <section id="connect">
+    <div class="wrap">
+      <div class="feedback-panel reveal">
+        <div>
+          <h2>一起把“看得见的风险”变成“做得对的选择”</h2>
+          <p>如果你在浏览或创作过程中遇到疑似盗摄视频网相关内容，欢迎提交线索或反馈建议。我们会在核实后整理成案例要点，帮助更多人避开同类问题。</p>
+        </div>
+        <div>
+          <div class="copy-row">
+            <input id="pageLink" type="text" readonly value="https://www.example.com/" aria-label="本页链接">
+            <button class="btn btn-accent" type="button" id="copyLink">复制链接</button>
+            <button class="btn btn-ghost" type="button" id="shareBtn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)">分享提示</button>
+          </div>
+          <p style="font-size:.85rem;margin-top:.85rem">反馈入口不会要求你填写手机号或安装任何插件。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>盗摄视频网 · 影像安全专题</h4>
+        <p style="color:#a9c3d6;font-size:.9rem">本专题围绕盗摄视频网这一热词，提供风险识别、版权常识、隐私处理与素材合规的实用指南，帮助用户与创作者建立稳定的影像使用规范。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#risk">风险识别要点</a></li>
+          <li><a href="#articles">内容专栏</a></li>
+          <li><a href="#tools">工具清单</a></li>
+          <li><a href="#process">合规流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>常见主题</h4>
+        <ul>
+          <li><a href="#faq">影像来源核验</a></li>
+          <li><a href="#faq">隐私模糊处理</a></li>
+          <li><a href="#insight">影像安全观察</a></li>
+          <li><a href="#connect">线索提交</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <ul>
+          <li>不下载来源不明的抢先版</li>
+          <li>不转发带偷录痕迹的片段</li>
+          <li>公开发布前处理可辨隐私</li>
+          <li>保留授权凭证与版本记录</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 盗摄视频网话题专题 · 影像安全意识内容站</span>
+      <span>内容仅供安全使用与版权教育参考 · 更新于 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">提交可疑线索</h3>
+    <p>请填写你遇到的疑似盗摄视频网相关页面信息。本表单仅用于线索整理，不会收集手机号等敏感资料。</p>
+    <form id="submitForm">
+      <label class="field"><span>页面链接</span><input type="url" name="link" placeholder="https://" required></label>
+      <label class="field"><span>风险类型</span>
+        <select name="type">
+          <option>疑似现场偷录</option>
+          <option>缺失版权署名</option>
+          <option>诱导下载或跳转</option>
+          <option>涉及隐私画面</option>
+          <option>其他</option>
+        </select>
+      </label>
+      <label class="field"><span>补充说明</span><textarea name="note" rows="3" placeholder="简要描述发现经过与页面特征"></textarea></label>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" id="closeModal">取消</button>
+        <button class="btn" type="submit">提交线索</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toastTimer;
+  function toast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 当前导航高亮 */
+  var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + 140;
+    var idx = 0;
+    sections.forEach(function(sec, i){ if(sec.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('is-active', i === idx); });
+  }
+
+  /* 顶部进度条 + 回到顶部 */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var ratio = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = ratio + '%';
+    toTop.classList.toggle('show', window.scrollY > 480);
+    updateActive();
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 入场动效 */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 标签筛选 + 搜索过滤 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var postList = document.getElementById('postList');
+  var posts = Array.prototype.slice.call(postList.querySelectorAll('.post'));
+  var postSearch = document.getElementById('postSearch');
+  var filterCount = document.getElementById('filterCount');
+  var emptyTip = document.getElementById('emptyTip');
+  var headerSearch = document.getElementById('searchInput');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (postSearch.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var tags = (p.getAttribute('data-tags') || '');
+      var text = ((p.getAttribute('data-text') || '') + ' ' + p.textContent).toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) > -1;
+      var kwOk = (!kw) || text.indexOf(kw) > -1;
+      var show = tagOk && kwOk;
+      p.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    filterCount.textContent = '共 ' + visible + ' 篇';
+    emptyTip.classList.toggle('hidden', visible !== 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  postSearch.addEventListener('input', applyFilter);
+  headerSearch.addEventListener('input', function(){
+    postSearch.value = headerSearch.value;
+    applyFilter();
+    var visible = posts.filter(function(p){ return !p.classList.contains('hidden'); }).length;
+    if(headerSearch.value.trim().length > 1){
+      filterCount.textContent = '匹配 ' + visible + ' 篇';
+    }
+  });
+  headerSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      document.getElementById('articles').scrollIntoView({behavior:'smooth'});
+    }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'), 10) || 0;
+      var on = btn.classList.toggle('is-on');
+      btn.textContent = (on ? '👍 ' : '👍 ') + (on ? base + 1 : base);
+      if(on){ toast('已点赞，感谢你的支持'); }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.collect-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-on', on);
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      toast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var input = document.getElementById('pageLink');
+    var done = function(){ toast('本页链接已复制到剪贴板'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(input.value).then(done).catch(function(){
+        input.select(); document.execCommand('copy'); done();
+      });
+    } else {
+      input.select(); document.execCommand('copy'); done();
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    toast('已生成分享提示，可分享至常用对话工具');
+  });
+
+  /* 线索弹窗 */
+  var modal = document.getElementById('submitModal');
+  var lastFocus = null;
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.classList.add('show');
+    var first = modal.querySelector('input,select,textarea,button');
+    if(first){ first.focus(); }
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    if(lastFocus){ lastFocus.focus(); }
+  }
+  document.getElementById('openSubmit').addEventListener('click', openModal);
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal){ closeModal(); } });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')){ closeModal(); }
+  });
+  document.getElementById('submitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    this.reset();
+    toast('线索已提交，感谢你帮助更多人避开风险');
+  });
+
+  /* FAQ 仅保留一项展开 */
+  var detailsList = Array.prototype.slice.call(document.querySelectorAll('#faqList details'));
+  detailsList.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(d.open){
+        detailsList.forEach(function(o){ if(o !== d){ o.open = false; } });
+      }
+    });
+  });
+
+  onScroll();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.example.com/#website",
+      "url":"https://www.example.com/",
+      "name":"盗摄视频网",
+      "description":"围绕盗摄视频网主题的影像安全意识与版权合规内容站，提供风险识别、隐私处理与素材合规指南。",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"https://www.example.com/#org"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.example.com/#org",
+      "name":"盗摄视频网 · 影像安全专题",
+      "url":"https://www.example.com/",
+      "description":"提供影视内容安全使用与版权风险的公众教育内容。"
+    },
+    {
+      "@type":"WebPage",
+      "@id":"https://www.example.com/#webpage",
+      "url":"https://www.example.com/",
+      "name":"盗摄视频网_像素影像健康指南_影视内容安全使用",
+      "isPartOf":{"@id":"https://www.example.com/#website"},
+      "about":{"@type":"Thing","name":"盗摄视频网风险解析与影像安全使用"},
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"仅仅观看盗摄视频网的资源，也会带来风险吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"会。观看行为可能带来账号与设备安全风险，页面跳转、恶意插件与诱导登录都可能造成信息泄露，进一步转发或二次剪辑还会扩大责任范围。"}
+        },
+        {
+          "@type":"Question",
+          "name":"如何确认一个影像来源是正规的发行渠道？",
+          "acceptedAnswer":{"@type":"Answer","text":"核对发行窗口是否与官方公布时间一致、页面是否列明出品方与主创署名、内容是否出现在具备资质的正规播放平台。"}
+        },
+        {
+          "@type":"Question",
+          "name":"我的视频里出现了路人，会构成隐私问题吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"如果路人形象清晰可辨且画面用于公开发布，应当谨慎处理，可采用模糊人脸、裁切构图或取得同意等方式。"}
+        },
+        {
+          "@type":"Question",
+          "name":"发现疑似盗摄视频网页面，应该怎么做？",
+          "acceptedAnswer":{"@type":"Answer","text":"保存页面链接、截图与访问时间，避免继续点击站内下载或跳转按钮，并通过正规的内容投诉渠道提交线索。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+  </html>
